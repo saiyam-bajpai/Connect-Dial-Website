@@ -1,0 +1,111 @@
+/* assets/css/fx/anim.css */
+
+/* ── ANIMATED BACKGROUND ───────────────────── */
+.bg-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #0A0A1F 0%, #050505 100%);
+}
+
+/* Moving Orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+}
+.orb-violet { width: 600px; height: 600px; background: #4C1D95; top: -10%; left: -5%; animation: floatOrb1 15s ease-in-out infinite; }
+.orb-navy   { width: 500px; height: 500px; background: #1E3A8A; bottom: -5%; right: -5%; animation: floatOrb2 18s ease-in-out infinite; }
+.orb-purple { width: 450px; height: 450px; background: #701A75; top: 30%; right: 10%; animation: floatOrb3 12s ease-in-out infinite; }
+
+@keyframes floatOrb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px, 30px)} }
+@keyframes floatOrb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-60px, -40px)} }
+@keyframes floatOrb3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px, -20px)} }
+
+/* Glass Bubbles */
+.bubble-container { position: absolute; inset: 0; }
+.bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: floatBubble var(--d) linear infinite;
+  bottom: -100px;
+}
+
+@keyframes floatBubble {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* Particles / Stars */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: twinkle var(--t) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.5); }
+}
+
+/* ── UI ANIMATIONS ─────────────────────────── */
+.btn-demo {
+  background: linear-gradient(135deg, #7B2FE0, #E040A0, #2F8BF5);
+  background-size: 200% 200%;
+  animation: gradShift 3s ease infinite, pulseGlowDark 2s ease-in-out infinite;
+  color: white;
+  border-radius: 50px;
+  padding: 16px 40px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+
+@keyframes pulseGlowDark {
+  0%,100% { box-shadow: 0 0 0 0 rgba(123,47,224,0.3), 0 4px 20px rgba(0,0,0,0.5); }
+  50%      { box-shadow: 0 0 0 15px rgba(123,47,224,0), 0 4px 30px rgba(123,47,224,0.4); }
+}
+
+/* Scroll Reveal */
+.reveal, .reveal-left, .reveal-right, .reveal-scale {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal       { transform: translateY(20px); }
+.reveal-left  { transform: translateX(-60px); }
+.reveal-right { transform: translateX(60px); }
+.reveal-scale { transform: scale(0.9); }
+
+.reveal.visible, .reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phone Mockup */
+.phone-mockup { animation: floatCard 5s ease-in-out infinite; }
+@keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* Sound Waves */
+.sound-waves span {
+  background: var(--grad-vpb);
+  animation: wave 1s ease-in-out infinite;
+}
+@keyframes wave { 0%,100% { transform: scaleY(0.4); opacity: 0.5; } 50% { transform: scaleY(1); opacity: 1; } }

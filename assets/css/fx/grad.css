@@ -1,0 +1,40 @@
+/* assets/css/fx/grad.css */
+:root {
+  /* Dark Theme Colors */
+  --bg:           #050505;      /* deep black */
+  --bg-deep:      #0A0A15;      /* very dark navy */
+  --violet:       #7B2FE0;
+  --dark-purple:  #2D0B5A;
+  --navy:         #0F172A;
+  --pink:         #E040A0;
+  --blue:         #2F8BF5;
+  
+  --text-dark:    #F4F6FF;      /* light text for dark bg */
+  --text-mid:     #94A3B8;      /* muted gray-blue */
+  --white:        #FFFFFF;
+  --success:      #10B981;
+
+  /* Gradients */
+  --grad-vp:   linear-gradient(135deg, #7B2FE0, #E040A0);
+  --grad-vpb:  linear-gradient(135deg, #7B2FE0, #E040A0, #2F8BF5);
+  --grad-dark: linear-gradient(135deg, #0F172A, #2D0B5A);
+  --grad-glow: radial-gradient(circle at center, rgba(123, 47, 224, 0.15) 0%, transparent 70%);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+}
+
+.gradient-text {
+  background: var(--grad-vpb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  border: 1px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box, 
+              var(--grad-vpb) border-box;
+}
