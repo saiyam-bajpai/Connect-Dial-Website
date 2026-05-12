@@ -1,0 +1,15 @@
+# Ignore internal project documentation and AI prompts
+prompt/
+
+# Ignore local editor/IDE settings
+.vscode/
+.idea/
+.DS_Store
+
+# Ignore AI-specific files
+.gemini/
+.antigravity/
+
+# Ignore temporary files
+*.tmp
+*.log
