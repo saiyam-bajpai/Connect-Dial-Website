@@ -216,8 +216,8 @@ header.scrolled {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
 }
 
 .hero-grid {
@@ -305,7 +305,7 @@ header.scrolled {
   position: relative;
   background: rgba(255, 255, 255, 0.02);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
-  transform: scale(0.9);
+  transform: scale(var(--mockup-scale, 0.9));
 }
 
 .mockup-trust {
@@ -323,6 +323,53 @@ header.scrolled {
   font-weight: 700;
   color: var(--white);
   margin: 10px 0 20px;
+}
+
+.call-status {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.ai-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  background: rgba(123, 47, 224, 0.1);
+  border: 1px solid rgba(123, 47, 224, 0.3);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  color: var(--violet);
+  margin-bottom: 20px;
+}
+
+.sound-waves {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-bottom: 25px;
+}
+
+.sound-waves span {
+  width: 4px;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.sound-waves span:nth-child(1) { animation-delay: 0.1s; height: 60%; }
+.sound-waves span:nth-child(2) { animation-delay: 0.2s; height: 100%; }
+.sound-waves span:nth-child(3) { animation-delay: 0.3s; height: 80%; }
+.sound-waves span:nth-child(4) { animation-delay: 0.2s; height: 100%; }
+.sound-waves span:nth-child(5) { animation-delay: 0.1s; height: 60%; }
+
+.instant-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  color: var(--success);
+  border-radius: 50px;
 }
 
 /* ── SECTIONS ───────────────────────────────── */
@@ -364,11 +411,6 @@ header.scrolled {
 }
 
 /* ── STATS ──────────────────────────────────── */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
 
 .stat-block {
   padding: 20px;
@@ -403,7 +445,7 @@ header.scrolled {
 }
 
 .service-card:hover {
-  transform: translateY(-15px) scale(1.02);
+  transform: translateY(-10px) scale(1.02);
   background: rgba(123, 47, 224, 0.05);
   border-color: rgba(123, 47, 224, 0.4);
 }
@@ -723,9 +765,15 @@ footer {
 }
 
 /* ── RESPONSIVE ─────────────────────────────── */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
   .hero-headline {
-    font-size: 3.5rem;
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-headline {
+    font-size: 3.2rem;
   }
 
   .section-header h2 {
@@ -735,25 +783,80 @@ footer {
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .hero-grid {
+    gap: 30px;
+  }
+  
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-h: 70px;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+  }
+
+  .btn-sm {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+  }
+
+  .section {
+    padding: 30px 0;
+  }
+
+  .nav-logo {
+    font-size: 1.3rem;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 30px;
   }
 
-  .hero-ctas {
-    justify-content: center;
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-headline {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .hero-agent-card {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .agent-info {
+    text-align: center;
   }
 
   .nav-links,
   .nav-right .btn {
     display: none;
-  }
-
-  .nav-right {
-    gap: 10px;
   }
 
   .hamburger {
@@ -766,16 +869,167 @@ footer {
   .features-grid,
   .steps-row {
     grid-template-columns: 1fr;
-    flex-direction: column;
+    gap: 20px;
   }
 
   .service-card,
   .pricing-card,
-  .form-card {
-    padding: 30px;
+  .form-card,
+  .contact-info {
+    padding: 25px 15px;
   }
 
   .section-header h2 {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .section-header {
+    margin-bottom: 25px;
+  }
+
+  .phone-mockup {
+    margin-top: -20px;
+  }
+
+  .step-connector {
+    display: none;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .service-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+  }
+
+  .service-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+
+  .service-bullets {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+
+  .service-bullets li {
+    margin-bottom: 5px;
+  }
+
+  .feature-block {
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .feature-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.4rem;
+  }
+
+  .step-card {
+    padding: 25px;
+  }
+
+  .step-number {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-headline {
+    font-size: 2rem;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-btns .btn {
+    width: 100%;
+  }
+
+  .section-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .section {
+    padding: 25px 0;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+    padding-bottom: 40px;
+  }
+  
+  .footer-col h5 {
+    margin-bottom: 15px;
+  }
+
+  .brand-col .footer-desc {
+    margin: 0 auto 30px;
+  }
+
+  .social-row {
+    justify-content: center;
+  }
+
+  .footer-contact-item {
+    justify-content: center;
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-block {
+    text-align: center;
+  }
+
+  .phone-mockup {
+    width: 240px;
+    height: 440px;
+    padding: 30px 15px;
+  }
+  
+  .caller-name {
+    font-size: 1.6rem;
+    margin: 5px 0 15px;
+  }
+  
+  .ai-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    margin-bottom: 15px;
+  }
+  
+  .sound-waves {
+    margin-bottom: 15px;
+    height: 30px;
+  }
+  
+  .hero-agent-card {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .agent-number {
+    font-size: 1.1rem;
   }
 }
