@@ -810,7 +810,7 @@ footer {
   }
 
   .section {
-    padding: 30px 0;
+    padding: 25px 0;
   }
 
   .nav-logo {
@@ -818,7 +818,7 @@ footer {
   }
 
   .container {
-    padding: 0 20px;
+    padding: 0 15px;
   }
 
   .hero-grid {
@@ -834,8 +834,8 @@ footer {
   }
 
   .hero-headline {
-    font-size: 2.4rem;
-    margin-bottom: 15px;
+    font-size: 2.2rem;
+    margin-bottom: 12px;
   }
 
   .hero-sub {
@@ -864,12 +864,35 @@ footer {
   }
 
   .lead-grid,
-  .contact-grid,
-  .pricing-grid,
-  .features-grid,
-  .steps-row {
+  .contact-grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .services-grid,
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  #services {
+    margin-top: 0 !important;
+    padding-top: 25px !important;
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .steps-row .step-card:last-child {
+    grid-column: span 2;
   }
 
   .service-card,
@@ -895,6 +918,15 @@ footer {
   .step-connector {
     display: none;
   }
+
+  .section-hero {
+    padding-top: calc(var(--header-h) + 10px);
+  }
+
+  .hero-stats-wrap {
+    margin: 10px 0 0 0;
+    padding: 5px 0 0 0;
+  }
   
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -909,8 +941,8 @@ footer {
   }
 
   .service-card h3 {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
   }
 
   .service-bullets {
@@ -928,9 +960,13 @@ footer {
   }
 
   .feature-icon {
-    width: 45px;
-    height: 45px;
-    font-size: 1.4rem;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+  }
+
+  .feature-block h4 {
+    font-size: 0.9rem;
   }
 
   .step-card {
@@ -938,10 +974,14 @@ footer {
   }
 
   .step-number {
-    font-size: 1.4rem;
-    margin-bottom: 10px;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
   }
-}
+
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
 
 @media (max-width: 480px) {
   .hero-headline {
@@ -966,10 +1006,12 @@ footer {
   }
 
   .footer-inner {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 30px;
-    padding-bottom: 40px;
+    grid-template-columns: repeat(2, 1fr);
+    text-align: left;
+    gap: 15px;
+    padding-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
   }
   
   .footer-col h5 {
@@ -981,11 +1023,12 @@ footer {
   }
 
   .social-row {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 10px;
   }
 
   .footer-contact-item {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .footer-bar {
@@ -1031,5 +1074,56 @@ footer {
   
   .agent-number {
     font-size: 1.1rem;
+  }
+
+  .services-grid,
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .steps-row,
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .service-card,
+  .step-card,
+  .feature-block,
+  .pricing-card {
+    padding: 10px 8px;
+  }
+
+  .service-card h3,
+  .feature-block h4,
+  .step-card h4 {
+    font-size: 0.85rem;
+  }
+
+  .service-bullets,
+  .service-tag,
+  .service-cta {
+    display: none;
+  }
+
+  .footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .footer-col h5 {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+  }
+  
+  .footer-contact-item {
+    font-size: 0.75rem;
+    gap: 8px;
+  }
   }
 }
